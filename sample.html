@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text Effect on HTML Elements</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    background: #fff;
+    font-family: "Zen Kaku Gothic New", sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    gap: 2rem;
+  }
+
+  h1, p,img {
+    font-weight: 900;
+    color: #000;
+    filter: url(#jagged-edge);
+  }
+
+  h1 {
+    font-size: 60px;
+  }
+
+  p {
+      font-size: 40px;
+      background: #1c591c;
+      padding: .2em;
+      color: #fff;
+  }
+</style>
+</head>
+
+<!-- ▼ SVGフィルタ定義：body外で共通利用 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+  <defs>
+<filter id="jagged-edge">
+
+  <!-- ① ラフ（角のゆらぎ） -->
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="12" result="noise"/>
+  <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" result="rough"/>
+
+  <!-- ② 軽い膨張／収縮で自然な厚み -->
+  <feMorphology in="rough" operator="dilate" radius="0.5" result="outer"/>
+  <feMorphology in="rough" operator="erode" radius="0.5" result="inner"/>
+  <feComposite in="outer" in2="inner" operator="out" result="edge"/>
+
+  <!-- ③ アンチエイリアス的ぼかし（縁を滑らかに） -->
+  <feGaussianBlur in="edge" stdDeviation="0.2" result="blurred"/>
+
+  <!-- ④ ライティングで墨の沈みを軽く付与 -->
+  <feDiffuseLighting in="blurred" lighting-color="#000000" surfaceScale="2" result="lighting">
+    <feDistantLight azimuth="235" elevation="60"/>
+  </feDiffuseLighting>
+
+  <!-- ⑤ 合成：元の文字色＋影 -->
+  <feBlend in="rough" in2="lighting" mode="overlay" result="final"/>
+
+  <feMerge>
+    <feMergeNode in="final"/>
+  </feMerge>
+
+
+    </filter>
+  </defs>
+</svg>
+
+<body>
+  <h1>野原工務店のN-TERRACE</h1>
+  <p>Your Home is Your Playground!!</p>
+ <img src="https://picsum.photos/900/450">
+
+</body>
+</html>
